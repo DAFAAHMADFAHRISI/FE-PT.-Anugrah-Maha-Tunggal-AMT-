@@ -25,9 +25,12 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      localStorage.removeItem('amt_erp_token');
-      localStorage.removeItem('amt_erp_user');
-      // optional: window.location.href = '/login';
+      const reqUrl = error.config?.url || '';
+      if (!reqUrl.includes('/auth/login')) {
+        localStorage.removeItem('amt_erp_token');
+        localStorage.removeItem('amt_erp_user');
+        window.dispatchEvent(new Event('amt-auth-expired'));
+      }
     }
     return Promise.reject(error);
   }

@@ -138,7 +138,7 @@ export const OperationalLogs: React.FC = () => {
       )}
 
       {/* Grid: Form Input (Kiri) & Riwayat Log (Kanan) */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.6fr', gap: '24px', alignItems: 'start' }}>
+      <div className="ops-logs-grid">
         {/* Form Input Log Operasional (Gambar 3.6) */}
         <div style={{
           background: '#ffffff', borderRadius: '16px', padding: '24px',
@@ -198,7 +198,7 @@ export const OperationalLogs: React.FC = () => {
             </div>
 
             {/* Field C1 & C2 */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div className="form-row-compact">
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#1e293b', marginBottom: '4px' }}>
                   C1: Total Jam Kerja (Hour Meter) <span style={{ color: '#ef4444' }}>*</span>
@@ -245,7 +245,7 @@ export const OperationalLogs: React.FC = () => {
             </div>
 
             {/* Field C3 & C4 */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div className="form-row-compact">
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#1e293b', marginBottom: '4px' }}>
                   C3: Frekuensi Kerusakan <span style={{ color: '#ef4444' }}>*</span>
