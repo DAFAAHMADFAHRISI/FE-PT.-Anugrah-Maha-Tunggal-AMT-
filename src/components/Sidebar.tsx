@@ -14,12 +14,15 @@ import {
   Sliders,
   Wrench,
   ClipboardList,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 interface SidebarProps {
   currentPage: string;
   setCurrentPage: (page: string) => void;
+  isOpen?: boolean;
+  onClose?: () => void;
 }
 
 // Definisi menu berdasarkan role
@@ -62,7 +65,7 @@ const SECTION_LABELS: Record<string, string> = {
   'users':              'Administrasi',
 };
 
-export const Sidebar: React.FC<SidebarProps> = ({ currentPage, setCurrentPage }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ currentPage, setCurrentPage, isOpen = false, onClose }) => {
   const { user, logout } = useAuth();
   const userRole = user?.role ?? '';
 
@@ -88,40 +91,54 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, setCurrentPage })
   };
 
   return (
-    <aside className="sidebar no-print">
-      {/* ── Logo & Brand ── */}
-      <div className="sidebar-header">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <svg
-            viewBox="0 0 120 120"
-            width="42"
-            height="42"
-            style={{ flexShrink: 0 }}
-            aria-label="Logo PT. Anugrah Maha Tunggal"
-          >
-            {/* Red Star */}
-            <polygon
-              points="60,5 73,42 112,42 80,65 90,103 60,80 30,103 40,65 8,42 47,42"
-              fill="#C23B2A"
-            />
-            {/* AMT Text */}
-            <text
-              x="60" y="68"
-              textAnchor="middle"
-              fill="#fff"
-              fontWeight="800"
-              fontStyle="italic"
-              fontFamily="'Segoe UI', Arial, sans-serif"
-              fontSize="26"
-              letterSpacing="1"
-            >AMT</text>
-          </svg>
-          <div>
-            <div className="company-title">PT. ANUGRAH MAHA TUNGGAL</div>
-            <div className="company-subtitle">Integrated ERP System</div>
+    <>
+      {isOpen && <div className="sidebar-backdrop no-print" onClick={onClose} />}
+      <aside className={`sidebar no-print ${isOpen ? 'open' : ''}`}>
+        {/* ── Logo & Brand ── */}
+        <div className="sidebar-header">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+              <svg
+                viewBox="0 0 120 120"
+                width="42"
+                height="42"
+                style={{ flexShrink: 0 }}
+                aria-label="Logo PT. Anugrah Maha Tunggal"
+              >
+                {/* Red Star */}
+                <polygon
+                  points="60,5 73,42 112,42 80,65 90,103 60,80 30,103 40,65 8,42 47,42"
+                  fill="#C23B2A"
+                />
+                {/* AMT Text */}
+                <text
+                  x="60" y="68"
+                  textAnchor="middle"
+                  fill="#fff"
+                  fontWeight="800"
+                  fontStyle="italic"
+                  fontFamily="'Segoe UI', Arial, sans-serif"
+                  fontSize="26"
+                  letterSpacing="1"
+                >AMT</text>
+              </svg>
+              <div>
+                <div className="company-title">PT. ANUGRAH MAHA TUNGGAL</div>
+                <div className="company-subtitle">Integrated ERP System</div>
+              </div>
+            </div>
+            {onClose && (
+              <button
+                type="button"
+                className="sidebar-close-btn"
+                onClick={onClose}
+                aria-label="Tutup menu"
+              >
+                <X size={18} />
+              </button>
+            )}
           </div>
         </div>
-      </div>
 
       {/* ── Navigation ── */}
       <nav className="sidebar-nav">
@@ -140,7 +157,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, setCurrentPage })
                 <button
                   key={item.id}
                   id={`nav-${item.id}`}
-                  onClick={() => setCurrentPage(item.id)}
+                  onClick={() => {
+                    setCurrentPage(item.id);
+                    onClose?.();
+                  }}
                   className={`nav-link ${isActive ? 'active' : ''}`}
                 >
                   <Icon size={17} />
@@ -172,5 +192,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentPage, setCurrentPage })
         </button>
       </div>
     </aside>
+    </>
   );
 };

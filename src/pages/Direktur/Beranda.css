@@ -36,12 +36,14 @@
 .period-filter-bar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
   background: #ffffff;
   padding: 6px 12px;
   border-radius: 10px;
   border: 1px solid #e2e8f0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  max-width: 100%;
 }
 
 .period-filter-label {
@@ -506,10 +508,12 @@
 
 .tabs-wrapper {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   background: #e2e8f0;
-  padding: 3px;
+  padding: 4px;
   border-radius: 8px;
+  max-width: 100%;
 }
 
 .tab-btn {
@@ -525,6 +529,7 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .tab-btn.active {
@@ -538,7 +543,40 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-width: 250px;
+  min-width: 240px;
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+@media (max-width: 768px) {
+  .beranda-page {
+    padding: 14px 14px 40px;
+  }
+  .fleet-title {
+    font-size: 17px;
+  }
+  .period-filter-bar {
+    width: 100%;
+  }
+  .tabs-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .search-box {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .ref-card-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .bottom-mini-metrics {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
 }
 
 .search-box input {

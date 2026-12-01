@@ -36,6 +36,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     }
     setIsLoading(false);
+
+    const handleAuthExpired = () => {
+      setUser(null);
+      setToken(null);
+      delete api.defaults.headers.common['Authorization'];
+    };
+    window.addEventListener('amt-auth-expired', handleAuthExpired);
+    return () => window.removeEventListener('amt-auth-expired', handleAuthExpired);
   }, []);
 
   const login = async (username: string, password: string): Promise<boolean> => {

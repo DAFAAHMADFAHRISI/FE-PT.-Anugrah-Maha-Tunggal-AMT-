@@ -96,6 +96,7 @@ const AppContent: React.FC = () => {
     return PATH_TO_PAGE[path] ?? defaultPage;
   };
   const [currentPage, setCurrentPage] = useState<string>(getInitialPage);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
   // Sinkronkan URL saat user berhasil login atau role berubah
   React.useEffect(() => {
@@ -183,9 +184,14 @@ const AppContent: React.FC = () => {
 
   return (
     <div className="app-container">
-      <Sidebar currentPage={currentPage} setCurrentPage={handleSetCurrentPage} />
+      <Sidebar
+        currentPage={currentPage}
+        setCurrentPage={handleSetCurrentPage}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+      />
       <div className="main-content">
-        <Navbar />
+        <Navbar onMenuClick={() => setIsSidebarOpen(true)} />
         {renderPage()}
       </div>
     </div>

@@ -529,7 +529,7 @@ export const SuratJalanAdmin: React.FC = () => {
       {/* ── TOOLBAR FILTER & SEARCH ───────────────────────────────── */}
       <div className="content-card no-print" style={{ marginBottom: '16px', padding: '14px 20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: '280px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: '1 1 220px', minWidth: 0 }}>
             <div style={{ position: 'relative', width: '100%', maxWidth: '380px' }}>
               <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
               <input
@@ -884,7 +884,7 @@ export const SuratJalanAdmin: React.FC = () => {
               </div>
 
               {/* Baris 5: Tanggal, Jam Berangkat & Jam Kembali */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '14px' }}>
+              <div className="modal-grid-3">
                 <div className="form-group">
                   <label>Tanggal Terbit *</label>
                   <input

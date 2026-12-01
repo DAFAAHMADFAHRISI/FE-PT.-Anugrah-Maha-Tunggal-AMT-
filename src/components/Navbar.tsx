@@ -1,6 +1,10 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
-import { ShieldCheck, LogOut, Building2, User as UserIcon } from 'lucide-react';
+import { ShieldCheck, LogOut, Building2, Menu } from 'lucide-react';
+
+interface NavbarProps {
+  onMenuClick?: () => void;
+}
 
 const ROLE_CONFIG: Record<string, { label: string; color: string; bg: string; border: string }> = {
   direktur: {
@@ -29,7 +33,7 @@ const ROLE_CONFIG: Record<string, { label: string; color: string; bg: string; bo
   },
 };
 
-export const Navbar: React.FC = () => {
+export const Navbar: React.FC<NavbarProps> = ({ onMenuClick }) => {
   const { user, logout } = useAuth();
 
   const roleInfo = user?.role ? (ROLE_CONFIG[user.role] ?? ROLE_CONFIG.admin_staff) : ROLE_CONFIG.admin_staff;
@@ -65,8 +69,18 @@ export const Navbar: React.FC = () => {
       top: 0,
       zIndex: 20
     }}>
-      {/* ── Kiri: Identitas Brand / Sistem ── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      {/* ── Kiri: Tombol Menu Mobile & Identitas Brand ── */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+        {onMenuClick && (
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={onMenuClick}
+            aria-label="Buka menu navigasi"
+          >
+            <Menu size={20} />
+          </button>
+        )}
         <div style={{
           width: '36px',
           height: '36px',
@@ -76,24 +90,25 @@ export const Navbar: React.FC = () => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 2px 6px rgba(37, 99, 235, 0.25)'
+          boxShadow: '0 2px 6px rgba(37, 99, 235, 0.25)',
+          flexShrink: 0
         }}>
           <Building2 size={19} />
         </div>
-        <div>
-          <h2 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.2px' }}>
+        <div style={{ minWidth: 0 }}>
+          <h2 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             PT. Anugrah Maha Tunggal
           </h2>
-          <p style={{ fontSize: '11px', color: '#64748b', margin: 0 }}>
+          <p className="navbar-brand-subtitle" style={{ fontSize: '11px', color: '#64748b', margin: 0 }}>
             Sistem Informasi ERP & Tata Kelola Operasional
           </p>
         </div>
       </div>
 
       {/* ── Kanan: Profil User, Badge Role & Tombol Keluar ── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
         {/* Badge Role Eksekutif */}
-        <div style={{
+        <div className="navbar-role-badge" style={{
           display: 'flex',
           alignItems: 'center',
           gap: '6px',
@@ -109,7 +124,7 @@ export const Navbar: React.FC = () => {
         </div>
 
         {/* Pemisah Halus */}
-        <div style={{ width: '1px', height: '28px', background: '#e2e8f0' }} />
+        <div className="navbar-divider" style={{ width: '1px', height: '28px', background: '#e2e8f0' }} />
 
         {/* Profil User */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -140,7 +155,7 @@ export const Navbar: React.FC = () => {
               border: '2px solid #ffffff'
             }} title="Status Online" />
           </div>
-          <div>
+          <div className="navbar-user-meta">
             <div style={{
               fontSize: '13px',
               fontWeight: 700,
@@ -189,7 +204,7 @@ export const Navbar: React.FC = () => {
           }}
         >
           <LogOut size={14} />
-          <span>Keluar</span>
+          <span className="navbar-logout-text">Keluar</span>
         </button>
       </div>
     </header>
