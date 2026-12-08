@@ -172,6 +172,9 @@ const AppContent: React.FC = () => {
       case 'customers':
         return <Customers />;
       case 'users':
+        if (user?.role !== 'direktur') {
+          return <BerandaDirektur />;
+        }
         return <UsersPage />;
 
       default:

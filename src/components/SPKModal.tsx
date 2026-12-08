@@ -109,9 +109,9 @@ export const SPKModal: React.FC<SPKModalProps> = ({ unit, isOpen, onClose, onSuc
           )}
 
           {/* Auto-filled Unit & Skor Risiko Badge */}
-          <div style={{
+          <div className="form-row-compact" style={{
             background: '#f8fafc', padding: '16px', borderRadius: '12px',
-            border: '1px solid #e2e8f0', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px'
+            border: '1px solid #e2e8f0'
           }}>
             <div>
               <span style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>

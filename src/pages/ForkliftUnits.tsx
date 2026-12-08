@@ -77,6 +77,8 @@ export const ForkliftUnits: React.FC = () => {
     }
   ]);
 
+  const [filterYear, setFilterYear] = useState<string>('ALL');
+
   useEffect(() => {
     api.get('/units')
       .then((res) => {
@@ -89,6 +91,14 @@ export const ForkliftUnits: React.FC = () => {
       });
   }, []);
 
+  const availableYears = Array.from(
+    new Set(units.map((u) => u.manufacture_year).filter((y) => !!y))
+  ).sort((a, b) => b - a);
+
+  const filteredUnits = filterYear === 'ALL'
+    ? units
+    : units.filter((u) => String(u.manufacture_year) === filterYear);
+
   return (
     <div className="page-body">
       <div className="content-card">
@@ -99,17 +109,39 @@ export const ForkliftUnits: React.FC = () => {
               Data inventaris aset forklift milik PT. Anugrah Maha Tunggal
             </p>
           </div>
-          <span style={{ 
-            fontSize: '12px', 
-            background: '#eff6ff', 
-            color: '#1d4ed8', 
-            padding: '6px 12px', 
-            borderRadius: '6px', 
-            fontWeight: 600,
-            border: '1px solid #bfdbfe'
-          }}>
-            {units.length} Unit Terdaftar
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <select
+              value={filterYear}
+              onChange={(e) => setFilterYear(e.target.value)}
+              style={{
+                padding: '6px 12px',
+                borderRadius: '6px',
+                border: '1px solid #cbd5e1',
+                fontSize: '12px',
+                fontWeight: 600,
+                color: '#0f172a',
+                background: '#f8fafc',
+                outline: 'none',
+                cursor: 'pointer'
+              }}
+            >
+              <option value="ALL">Semua Tahun Produksi</option>
+              {availableYears.map((yr) => (
+                <option key={yr} value={String(yr)}>Tahun {yr}</option>
+              ))}
+            </select>
+            <span style={{ 
+              fontSize: '12px', 
+              background: '#eff6ff', 
+              color: '#1d4ed8', 
+              padding: '6px 12px', 
+              borderRadius: '6px', 
+              fontWeight: 600,
+              border: '1px solid #bfdbfe'
+            }}>
+              {filteredUnits.length} Unit Terdaftar
+            </span>
+          </div>
         </div>
 
         <div className="table-responsive">
@@ -126,7 +158,7 @@ export const ForkliftUnits: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {units.map((u) => (
+              {filteredUnits.map((u) => (
                 <tr key={u.id}>
                   <td style={{ fontWeight: 700, color: '#1e3a8a' }}>{u.unit_code}</td>
                   <td>

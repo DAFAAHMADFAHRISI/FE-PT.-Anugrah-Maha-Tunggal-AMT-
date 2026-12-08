@@ -141,7 +141,7 @@ export const BerandaDirektur: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   // ── Filter Global Periode (Tahun & Bulan) ──
-  const [selectedYear, setSelectedYear] = useState<string>('ALL');
+  const [selectedYear, setSelectedYear] = useState<string>(String(new Date().getFullYear()));
   const [selectedMonth, setSelectedMonth] = useState<string>('ALL');
 
   // Time filter state grafik lokal (HARI / BULAN / TAHUN)
