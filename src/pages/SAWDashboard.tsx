@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Award, AlertTriangle, ShieldCheck, Clock,
-  Wrench, CheckCircle, HardHat, FileSpreadsheet, Eye, Printer, ChevronRight, History, RefreshCw, Calendar
+  Wrench, CheckCircle, HardHat, FileSpreadsheet, Eye, Printer, ChevronRight, History, Calendar
 } from 'lucide-react';
 import { SAWCalculationResult, SAWAlternativeResult, SPKMaintenance, HasilRanking } from '../types';
 import { sawService } from '../services/sawService';
@@ -12,9 +12,8 @@ export const SAWDashboard: React.FC = () => {
   const [rankingData, setRankingData] = useState<SAWCalculationResult | null>(null);
   const [historyList, setHistoryList] = useState<HasilRanking[]>([]);
   const [availableYears, setAvailableYears] = useState<number[]>([]);
-  const [selectedYear, setSelectedYear] = useState<string>('ALL');
+  const [selectedYear, setSelectedYear] = useState<string>(String(new Date().getFullYear()));
   const [isLoading, setIsLoading] = useState(true);
-  const [isCalculating, setIsCalculating] = useState(false);
   const [activeTab, setActiveTab] = useState<'ranking' | 'history'>('ranking');
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
@@ -48,27 +47,6 @@ export const SAWDashboard: React.FC = () => {
       });
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const handleRecalculate = async () => {
-    setIsCalculating(true);
-    setNotification(null);
-    try {
-      await sawService.calculateRanking('Kalkulasi manual melalui tombol dashboard');
-      setSelectedYear('ALL');
-      await loadData('ALL');
-      setNotification({
-        type: 'success',
-        message: 'Kalkulasi algoritma SAW berhasil dieksekusi! Peringkat risiko armada telah diperbarui.',
-      });
-    } catch (err: any) {
-      setNotification({
-        type: 'error',
-        message: err?.response?.data?.message || err?.message || 'Gagal memicu kalkulasi ulang SAW',
-      });
-    } finally {
-      setIsCalculating(false);
     }
   };
 
@@ -160,56 +138,6 @@ export const SAWDashboard: React.FC = () => {
               ))}
             </select>
           </div>
-
-          <button
-            onClick={handleRecalculate}
-            disabled={isCalculating || isLoading}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 18px',
-              borderRadius: '10px',
-              background: '#2563eb',
-              color: '#ffffff',
-              border: 'none',
-              fontWeight: 700,
-              fontSize: '13px',
-              cursor: isCalculating || isLoading ? 'not-allowed' : 'pointer',
-              opacity: isCalculating || isLoading ? 0.7 : 1,
-              boxShadow: '0 2px 6px rgba(37, 99, 235, 0.3)',
-              transition: 'all 0.2s',
-            }}
-          >
-            <RefreshCw size={16} style={{ animation: isCalculating ? 'spin 1s linear infinite' : 'none' }} />
-            {isCalculating ? 'Menghitung SAW...' : 'Hitung Ulang SAW'}
-          </button>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <button
-            onClick={handleRecalculate}
-            disabled={isCalculating || isLoading}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '10px 18px',
-              borderRadius: '10px',
-              background: '#2563eb',
-              color: '#ffffff',
-              border: 'none',
-              fontWeight: 700,
-              fontSize: '13px',
-              cursor: isCalculating || isLoading ? 'not-allowed' : 'pointer',
-              opacity: isCalculating || isLoading ? 0.7 : 1,
-              boxShadow: '0 2px 6px rgba(37, 99, 235, 0.3)',
-              transition: 'all 0.2s',
-            }}
-          >
-            <RefreshCw size={16} style={{ animation: isCalculating ? 'spin 1s linear infinite' : 'none' }} />
-            {isCalculating ? 'Menghitung SAW...' : 'Hitung Ulang SAW'}
-          </button>
         </div>
       </div>
 
@@ -325,12 +253,12 @@ export const SAWDashboard: React.FC = () => {
       </div>
 
       {/* Tabs Navigation: Live Ranking vs Audit Trail Snapshot */}
-      <div style={{ display: 'flex', gap: '8px', borderBottom: '2px solid #e2e8f0', marginBottom: '20px' }}>
+      <div style={{ display: 'flex', gap: '8px', borderBottom: '2px solid #e2e8f0', marginBottom: '20px', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
         <button
           onClick={() => setActiveTab('ranking')}
           style={{
-            padding: '10px 20px', border: 'none', background: 'transparent',
-            fontSize: '14px', fontWeight: 700, cursor: 'pointer',
+            padding: '10px 18px', border: 'none', background: 'transparent',
+            fontSize: '14px', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap',
             borderBottom: activeTab === 'ranking' ? '3px solid #2563eb' : '3px solid transparent',
             color: activeTab === 'ranking' ? '#2563eb' : '#64748b',
             display: 'flex', alignItems: 'center', gap: '8px'
@@ -342,8 +270,8 @@ export const SAWDashboard: React.FC = () => {
         <button
           onClick={() => setActiveTab('history')}
           style={{
-            padding: '10px 20px', border: 'none', background: 'transparent',
-            fontSize: '14px', fontWeight: 700, cursor: 'pointer',
+            padding: '10px 18px', border: 'none', background: 'transparent',
+            fontSize: '14px', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap',
             borderBottom: activeTab === 'history' ? '3px solid #2563eb' : '3px solid transparent',
             color: activeTab === 'history' ? '#2563eb' : '#64748b',
             display: 'flex', alignItems: 'center', gap: '8px'
@@ -381,7 +309,7 @@ export const SAWDashboard: React.FC = () => {
 
             {/* Info Bobot Preferensi Singkat */}
             <div style={{
-              display: 'flex', gap: '8px', background: '#f8fafc', padding: '8px 14px',
+              display: 'flex', flexWrap: 'wrap', gap: '8px', background: '#f8fafc', padding: '8px 14px',
               borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '11px', color: '#475569'
             }}>
               <span><strong>Bobot Aktif:</strong></span>

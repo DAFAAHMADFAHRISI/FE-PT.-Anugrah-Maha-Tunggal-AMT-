@@ -131,6 +131,7 @@ export const SuratJalanAdmin: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [filterStatus, setFilterStatus] = useState<string>('ALL');
+  const [filterYear, setFilterYear] = useState<string>(String(new Date().getFullYear()));
 
   // Master options untuk form buat baru
   const [orders, setOrders] = useState<OrderOption[]>([]);
@@ -440,7 +441,19 @@ export const SuratJalanAdmin: React.FC = () => {
   };
 
   // ── Filter & Search Logic ─────────────────────────────────────
+  const availableYears = Array.from(
+    new Set(
+      letters
+        .map((item) => (item.issue_date || '').substring(0, 4))
+        .filter((y) => y.length === 4)
+    )
+  ).sort((a, b) => b.localeCompare(a));
+
   const filteredLetters = letters.filter((item) => {
+    if (filterYear !== 'ALL' && !(item.issue_date || '').startsWith(filterYear)) {
+      return false;
+    }
+
     const matchSearch =
       item.letter_number.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.customer_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -529,8 +542,8 @@ export const SuratJalanAdmin: React.FC = () => {
       {/* ── TOOLBAR FILTER & SEARCH ───────────────────────────────── */}
       <div className="content-card no-print" style={{ marginBottom: '16px', padding: '14px 20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: '1 1 220px', minWidth: 0 }}>
-            <div style={{ position: 'relative', width: '100%', maxWidth: '380px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: '1 1 220px', minWidth: 0, flexWrap: 'wrap' }}>
+            <div style={{ position: 'relative', width: '100%', maxWidth: '340px' }}>
               <Search size={16} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
               <input
                 type="text"
@@ -541,6 +554,26 @@ export const SuratJalanAdmin: React.FC = () => {
                 style={{ paddingLeft: '36px', fontSize: '13px' }}
               />
             </div>
+            <select
+              value={filterYear}
+              onChange={(e) => setFilterYear(e.target.value)}
+              style={{
+                padding: '8px 12px',
+                borderRadius: '8px',
+                border: '1px solid #cbd5e1',
+                fontSize: '12px',
+                fontWeight: 700,
+                color: '#0f172a',
+                background: '#f8fafc',
+                outline: 'none',
+                cursor: 'pointer'
+              }}
+            >
+              <option value="ALL">Semua Tahun ({letters.length})</option>
+              {availableYears.map((yr) => (
+                <option key={yr} value={yr}>Tahun {yr}</option>
+              ))}
+            </select>
           </div>
 
           <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', paddingBottom: '2px' }}>

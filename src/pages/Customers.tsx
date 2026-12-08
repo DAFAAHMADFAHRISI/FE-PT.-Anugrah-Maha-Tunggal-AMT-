@@ -37,6 +37,8 @@ export const Customers: React.FC = () => {
     }
   ]);
 
+  const [filterYear, setFilterYear] = useState<string>(String(new Date().getFullYear()));
+
   useEffect(() => {
     api.get('/customers')
       .then((res) => {
@@ -49,6 +51,21 @@ export const Customers: React.FC = () => {
       });
   }, []);
 
+  const getCustomerYear = (c: any) => {
+    if (c.created_at && typeof c.created_at === 'string' && c.created_at.length >= 4) {
+      return c.created_at.substring(0, 4);
+    }
+    return '2026';
+  };
+
+  const availableYears = Array.from(
+    new Set(customers.map((c) => getCustomerYear(c)))
+  ).sort((a, b) => b.localeCompare(a));
+
+  const filteredCustomers = filterYear === 'ALL'
+    ? customers
+    : customers.filter((c) => getCustomerYear(c) === filterYear);
+
   return (
     <div className="page-body">
       <div className="content-card">
@@ -59,17 +76,39 @@ export const Customers: React.FC = () => {
               Database rekanan dan klien penyewa unit forklift di PT. Anugrah Maha Tunggal
             </p>
           </div>
-          <span style={{ 
-            fontSize: '12px', 
-            background: '#eff6ff', 
-            color: '#1d4ed8', 
-            padding: '6px 12px', 
-            borderRadius: '6px', 
-            fontWeight: 600,
-            border: '1px solid #bfdbfe'
-          }}>
-            {customers.length} Pelanggan Terdaftar
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <select
+              value={filterYear}
+              onChange={(e) => setFilterYear(e.target.value)}
+              style={{
+                padding: '6px 12px',
+                borderRadius: '6px',
+                border: '1px solid #cbd5e1',
+                fontSize: '12px',
+                fontWeight: 600,
+                color: '#0f172a',
+                background: '#f8fafc',
+                outline: 'none',
+                cursor: 'pointer'
+              }}
+            >
+              <option value="ALL">Semua Tahun</option>
+              {availableYears.map((yr) => (
+                <option key={yr} value={yr}>Tahun {yr}</option>
+              ))}
+            </select>
+            <span style={{ 
+              fontSize: '12px', 
+              background: '#eff6ff', 
+              color: '#1d4ed8', 
+              padding: '6px 12px', 
+              borderRadius: '6px', 
+              fontWeight: 600,
+              border: '1px solid #bfdbfe'
+            }}>
+              {filteredCustomers.length} Pelanggan Terdaftar
+            </span>
+          </div>
         </div>
 
         <div className="table-responsive">
@@ -84,7 +123,7 @@ export const Customers: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {customers.map((c) => (
+              {filteredCustomers.map((c) => (
                 <tr key={c.id}>
                   <td style={{ fontWeight: 700, color: '#2563eb' }}>{c.customer_code}</td>
                   <td>

@@ -567,6 +567,10 @@ body {
     padding: 14px !important;
   }
 
+  .page-container h1 {
+    font-size: 20px !important;
+  }
+
   .form-row,
   .form-row-compact,
   .modal-grid-3 {
@@ -579,5 +583,11 @@ body {
 
   .content-card {
     padding: 16px;
+  }
+
+  .custom-table th,
+  .custom-table td {
+    padding: 10px 12px;
+    white-space: nowrap;
   }
 }

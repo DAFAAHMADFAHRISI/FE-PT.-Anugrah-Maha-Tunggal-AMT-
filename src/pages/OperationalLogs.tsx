@@ -26,6 +26,7 @@ export const OperationalLogs: React.FC = () => {
 
   // Filter
   const [filterUnitId, setFilterUnitId] = useState<string>('ALL');
+  const [filterYear, setFilterYear] = useState<string>(String(new Date().getFullYear()));
 
   useEffect(() => {
     loadData();
@@ -95,9 +96,15 @@ export const OperationalLogs: React.FC = () => {
     }
   };
 
-  const filteredLogs = filterUnitId === 'ALL'
-    ? logs
-    : logs.filter((l) => l.unit_id === Number(filterUnitId));
+  const availableYears = Array.from(
+    new Set(logs.map((l) => l.log_date?.substring(0, 4)).filter((y): y is string => !!y && y.length === 4))
+  ).sort((a, b) => b.localeCompare(a));
+
+  const filteredLogs = logs.filter((l) => {
+    if (filterUnitId !== 'ALL' && l.unit_id !== Number(filterUnitId)) return false;
+    if (filterYear !== 'ALL' && !l.log_date?.startsWith(filterYear)) return false;
+    return true;
+  });
 
   return (
     <div className="page-container" style={{ padding: '24px', maxWidth: '1400px', margin: '0 auto' }}>
@@ -355,9 +362,22 @@ export const OperationalLogs: React.FC = () => {
               </span>
             </div>
 
-            {/* Filter Unit */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {/* Filter Tahun & Unit */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>Filter:</span>
+              <select
+                value={filterYear}
+                onChange={(e) => setFilterYear(e.target.value)}
+                style={{
+                  padding: '6px 12px', borderRadius: '6px', border: '1px solid #cbd5e1',
+                  fontSize: '12px', fontWeight: 600, color: '#0f172a', background: '#f8fafc', outline: 'none'
+                }}
+              >
+                <option value="ALL">Semua Tahun</option>
+                {availableYears.map((yr) => (
+                  <option key={yr} value={yr}>Tahun {yr}</option>
+                ))}
+              </select>
               <select
                 value={filterUnitId}
                 onChange={(e) => setFilterUnitId(e.target.value)}

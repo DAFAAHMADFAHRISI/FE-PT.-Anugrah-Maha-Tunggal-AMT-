@@ -48,7 +48,7 @@ const ALL_MENU_ITEMS: MenuItem[] = [
   { id: 'surat-jalan',         label: 'Surat Jalan & Lapangan', icon: Truck,           roles: ['direktur', 'admin_staff', 'operasional'] },
   { id: 'units',               label: 'Master Unit Forklift',  icon: HardHat,         roles: ['direktur', 'admin_staff', 'operasional'] },
   { id: 'customers',           label: 'Master Pelanggan',       icon: Building2,       roles: ['direktur', 'admin_staff', 'finance'] },
-  { id: 'users',               label: 'Kelola Users & Role',    icon: Users,           roles: ['direktur', 'admin_staff'] },
+  { id: 'users',               label: 'Kelola Users & Role',    icon: Users,           roles: ['direktur'] },
 ];
 
 const SECTION_LABELS: Record<string, string> = {

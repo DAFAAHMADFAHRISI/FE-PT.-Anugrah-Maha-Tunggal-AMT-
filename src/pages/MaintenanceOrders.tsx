@@ -9,6 +9,7 @@ import { SPKPrintDocument } from '../components/SPKPrintDocument';
 
 export const MaintenanceOrders: React.FC = () => {
   const [spkList, setSpkList] = useState<SPKMaintenance[]>([]);
+  const [filterYear, setFilterYear] = useState<string>(String(new Date().getFullYear()));
   const [isLoading, setIsLoading] = useState(true);
   const [previewSPK, setPreviewSPK] = useState<SPKMaintenance | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -38,6 +39,18 @@ export const MaintenanceOrders: React.FC = () => {
     );
   }
 
+  const availableYears = Array.from(
+    new Set(
+      spkList
+        .map((s) => (s.scheduled_date || s.issued_at || '').substring(0, 4))
+        .filter((y) => y.length === 4)
+    )
+  ).sort((a, b) => b.localeCompare(a));
+
+  const filteredSPKList = filterYear === 'ALL'
+    ? spkList
+    : spkList.filter((s) => (s.scheduled_date || s.issued_at || '').startsWith(filterYear));
+
   return (
     <div className="page-container" style={{ padding: '24px', maxWidth: '1440px', margin: '0 auto' }}>
       {/* Header */}
@@ -50,6 +63,28 @@ export const MaintenanceOrders: React.FC = () => {
           <p style={{ margin: '6px 0 0', color: '#64748b', fontSize: '14px' }}>
             Dokumen resmi perintah servis fisik bengkel yang diterbitkan dari rekomendasi ranking SPK SAW
           </p>
+        </div>
+
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: '8px',
+          background: '#ffffff', padding: '8px 14px', borderRadius: '10px',
+          border: '1px solid #cbd5e1', boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
+        }}>
+          <Calendar size={16} style={{ color: '#2563eb' }} />
+          <span style={{ fontSize: '12px', fontWeight: 700, color: '#475569' }}>Filter Tahun:</span>
+          <select
+            value={filterYear}
+            onChange={(e) => setFilterYear(e.target.value)}
+            style={{
+              border: 'none', background: 'transparent', fontSize: '13px',
+              fontWeight: 700, color: '#0f172a', outline: 'none', cursor: 'pointer'
+            }}
+          >
+            <option value="ALL">Semua Tahun ({spkList.length})</option>
+            {availableYears.map((yr) => (
+              <option key={yr} value={yr}>Tahun {yr}</option>
+            ))}
+          </select>
         </div>
       </div>
 
@@ -84,14 +119,14 @@ export const MaintenanceOrders: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {spkList.length === 0 ? (
+              {filteredSPKList.length === 0 ? (
                 <tr>
                   <td colSpan={8} style={{ padding: '40px', textAlign: 'center', color: '#94a3b8' }}>
-                    Belum ada dokumen SPK Pemeliharaan yang diterbitkan.
+                    Belum ada dokumen SPK Pemeliharaan yang diterbitkan{filterYear !== 'ALL' ? ` pada Tahun ${filterYear}` : ''}.
                   </td>
                 </tr>
               ) : (
-                spkList.map((spk) => (
+                filteredSPKList.map((spk) => (
                   <tr key={spk.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
                     <td style={{ padding: '12px 14px', fontWeight: 800, color: '#0f172a' }}>
                       {spk.spk_number}
