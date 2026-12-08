@@ -55,6 +55,12 @@ interface OrderOption {
   location_pic_phone?: string;
   unit_id?: number;
   required_capacity_ton: number;
+  start_date?: string;
+  start_time?: string;
+  end_date?: string;
+  end_time?: string;
+  rental_duration_type?: string;
+  duration_value?: number;
 }
 
 interface UnitOption {
@@ -248,6 +254,12 @@ export const SuratJalanAdmin: React.FC = () => {
             location_pic_phone: o.location_pic_phone,
             unit_id: o.unit_id,
             required_capacity_ton: o.required_capacity_ton,
+            start_date: o.start_date,
+            start_time: o.start_time,
+            end_date: o.end_date,
+            end_time: o.end_time,
+            rental_duration_type: o.rental_duration_type,
+            duration_value: o.duration_value,
           }))
         );
       }
@@ -273,6 +285,14 @@ export const SuratJalanAdmin: React.FC = () => {
   const handleOrderChange = (orderIdStr: string) => {
     const selected = orders.find((o) => o.id === parseInt(orderIdStr));
     if (selected) {
+      const startTimeFormatted = selected.start_time ? `${selected.start_time} WIB` : '';
+      let endTimeFormatted = '';
+      if (selected.end_time) {
+        endTimeFormatted =
+          selected.end_date && selected.end_date !== selected.start_date
+            ? `${selected.end_time} WIB (${selected.end_date})`
+            : `${selected.end_time} WIB`;
+      }
       setFormData((prev) => ({
         ...prev,
         rental_order_id: orderIdStr,
@@ -282,6 +302,13 @@ export const SuratJalanAdmin: React.FC = () => {
         recipient_phone: selected.location_pic_phone || '',
         capacity_ton: selected.required_capacity_ton || 5.0,
         unit_id: selected.unit_id ? String(selected.unit_id) : prev.unit_id,
+        issue_date: selected.start_date || prev.issue_date,
+        departure_time: startTimeFormatted || prev.departure_time,
+        return_time: endTimeFormatted || prev.return_time,
+        notes:
+          selected.duration_value && selected.rental_duration_type
+            ? `${selected.duration_value} ${selected.rental_duration_type}`
+            : prev.notes,
       }));
     } else {
       setFormData((prev) => ({
