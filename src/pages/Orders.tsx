@@ -127,6 +127,7 @@ export const Orders: React.FC = () => {
   const getDefaultFormData = () => {
     const now = new Date();
     const curTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    const defaultUnit = units.find(u => u.status === 'AVAILABLE');
     return {
       customer_id: customers[0]?.id || 0,
       po_reference: '',
@@ -134,8 +135,8 @@ export const Orders: React.FC = () => {
       duration_value: '' as number | '',
       start_date: now.toISOString().split('T')[0],
       start_time: curTime,
-      required_capacity_ton: 3.0,
-      unit_id: units.find(u => u.status === 'AVAILABLE')?.id || 0,
+      required_capacity_ton: defaultUnit?.capacity_ton || 3.0,
+      unit_id: defaultUnit?.id || 0,
       project_location: '',
       location_pic_name: '',
       location_pic_phone: '',
@@ -765,25 +766,19 @@ export const Orders: React.FC = () => {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label>Kapasitas Berat Forklift (Ton)</label>
-                  <select 
-                    className="form-control"
-                    value={formData.required_capacity_ton}
-                    onChange={(e) => setFormData({ ...formData, required_capacity_ton: Number(e.target.value) })}
-                  >
-                    <option value={2.5}>2.5 Ton (Indoor / Listrik)</option>
-                    <option value={3.0}>3.0 Ton (Standard Diesel)</option>
-                    <option value={5.0}>5.0 Ton (Medium Heavy)</option>
-                    <option value={7.0}>7.0 Ton (Heavy Duty)</option>
-                    <option value={10.0}>10.0 Ton (Extra Heavy)</option>
-                  </select>
-                </div>
-                <div className="form-group">
                   <label>Unit Forklift Dialokasikan</label>
                   <select 
                     className="form-control"
                     value={formData.unit_id}
-                    onChange={(e) => setFormData({ ...formData, unit_id: Number(e.target.value) })}
+                    onChange={(e) => {
+                      const selectedId = Number(e.target.value);
+                      const chosenUnit = units.find(u => u.id === selectedId);
+                      setFormData({
+                        ...formData,
+                        unit_id: selectedId,
+                        required_capacity_ton: chosenUnit ? chosenUnit.capacity_ton : formData.required_capacity_ton,
+                      });
+                    }}
                     required
                   >
                     {units.length === 0 ? (
@@ -822,6 +817,20 @@ export const Orders: React.FC = () => {
                   <small style={{ display: 'block', marginTop: '4px', fontSize: '11px', color: '#dc2626' }}>
                     * Unit berwarna merah sedang disewa/perawatan dan tidak dapat dipilih.
                   </small>
+                </div>
+                <div className="form-group">
+                  <label>Kapasitas Berat Forklift (Ton)</label>
+                  <select 
+                    className="form-control"
+                    value={formData.required_capacity_ton}
+                    onChange={(e) => setFormData({ ...formData, required_capacity_ton: Number(e.target.value) })}
+                  >
+                    <option value={2.5}>2.5 Ton (Indoor / Listrik)</option>
+                    <option value={3.0}>3.0 Ton (Standard Diesel)</option>
+                    <option value={5.0}>5.0 Ton (Medium Heavy)</option>
+                    <option value={7.0}>7.0 Ton (Heavy Duty)</option>
+                    <option value={10.0}>10.0 Ton (Extra Heavy)</option>
+                  </select>
                 </div>
               </div>
 
